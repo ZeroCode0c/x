@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xarchive"
+version = "0.2.0"
+description = "Compress directories and extract archives with terminal progress"
+requires-python = ">=3.11"
+dependencies = ["rich>=13"]
+
+[project.scripts]
+x = "xarchive.cli:main"
+
+[tool.setuptools.package-data]
+xarchive = ["i18n/*.json"]

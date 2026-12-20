@@ -1,0 +1,16 @@
+# Changelog
+
+This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
+
+## [Unreleased]
+
+### Added
+
+- English and Spanish messages with a saved language preference.
+- Archive round-trip checks, translation checks and bilingual documentation.
+
+## [0.2.0] - 2026-12-19
+
+### Added
+
+- Python CLI with Rich progress, Nix packaging and Home Manager support.

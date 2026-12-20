@@ -1,0 +1,10 @@
+name: feature request
+description: Describe the behavior and your expected result.
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: Example command, archive format and desired behavior
+      description: Use fictional paths and remove private data.
+    validations:
+      required: true
