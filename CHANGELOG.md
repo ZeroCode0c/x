@@ -4,10 +4,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
-- List archive formats and detect unrar with `x --formats`.
-
 ### Added
 
+- Install on Linux without Nix using `bash install.sh`.
+- List archive formats and detect unrar with `x --formats`.
 - English and Spanish messages with a saved language preference.
 - Archive round-trip checks, translation checks and bilingual documentation.
 

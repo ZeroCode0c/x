@@ -33,7 +33,9 @@ x --help | grep -F ORIGEN
 X_LANG=en x --help | grep -F SOURCE
 x lang --reset
 test "$(LC_ALL=C x lang)" = en
-X_LANG=en x --formats | grep -F 'Install unrar'
+if ! command -v unrar >/dev/null; then
+  X_LANG=en x --formats | grep -F 'Install unrar'
+fi
 mkdir bin
 printf '#!/bin/sh\nexit 1\n' > bin/unrar
 chmod +x bin/unrar

@@ -13,6 +13,24 @@
 
 ## Install
 
+### Linux without Nix
+
+On x86_64 and ARM64, install Python 3.11+ with `venv` and `pip`, Git, Bash, curl, tar, gzip and GNU coreutils.
+
+```sh
+git clone https://github.com/ZeroCode0c/x.git
+cd x
+bash install.sh
+export PATH="$HOME/.local/bin:$PATH"
+x --formats
+```
+
+The installer creates a virtual environment in `~/.local/share/xarchive`, installs Rich and verifies the SHA-256 checksum of the ouch 0.8.3 download. No sudo required. For RAR, install `unrar` with your distribution’s package manager.
+
+If needed, add the `export` line to your shell startup file. To update, run `git pull --ff-only && bash install.sh` from the clone. To uninstall, remove the `~/.local/bin/x` symlink and the `~/.local/share/xarchive` directory.
+
+### Nix
+
 ```sh
 nix run github:ZeroCode0c/x -- --help
 nix profile install github:ZeroCode0c/x
