@@ -34,9 +34,30 @@ inputs.x.homeModules.default
 { programs.x.enable = true; }
 ```
 
-For RAR extraction enable `programs.x.withUnrar = true;` and allow unrar in Nixpkgs. Remove any existing x alias. Run `nix flake update x` and apply your configuration after updates.
+Remove any existing x alias. Run `nix flake update x` and apply your configuration after updates.
 
 You can also add `inputs.x.packages.${system}.default` to home.packages or environment.systemPackages.
+
+## Archive formats
+
+Run `x --formats` to check whether x can find `unrar` on this machine. The standard Nix package includes [ouch](https://github.com/ouch-org/ouch). It does not install unrar.
+
+| Format | Create from a directory | Extract |
+| --- | --- | --- |
+| ZIP, 7z, TAR | Yes | Yes |
+| Compressed TAR, e.g. `.tar.gz`, `.tar.xz`, `.tar.zst` | Yes | Yes |
+| Single compressed file, e.g. `.gz` | Use `.tar.gz` for a directory | Yes |
+| RAR | No | Requires unrar |
+
+For directories, append one of these suffixes to `.tar` to choose the compression method
+
+`.gz` (gzip), `.bz2` (bzip2), `.bz3` (bzip3), `.xz`, `.lzma`, `.lz` (lzip), `.lz4`, `.sz` (Snappy), `.zst` (Zstandard), `.br` (Brotli).
+
+**RAR extraction.** For `x backup.rar output/`, x automatically uses unrar if it is on your PATH. To bundle it with x through Home Manager, allow the nonfree package `unrar` in Nixpkgs and set
+
+```nix
+programs.x.withUnrar = true;
+```
 
 ## Usage
 

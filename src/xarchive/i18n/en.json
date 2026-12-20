@@ -8,7 +8,7 @@
   "progress.io": "{elapsed:.0f} s · {read} read · {written} written",
   "progress.compress": "Compressing",
   "progress.extract": "Extracting",
-  "error.rar": "Install unrar or enable withUnrar for RAR extraction.",
+  "error.rar": "RAR · extraction only. Install unrar or enable programs.x.withUnrar.",
   "error.source": "Invalid or missing source: {src}",
   "error.extension": "Provide an output filename with an extension.",
   "error.same": "Source and destination are identical.",
@@ -20,5 +20,9 @@
   "help.usage": "Usage",
   "help.args": "SOURCE DESTINATION",
   "help.summary": "Compress a directory or extract an archive.",
-  "help.tip": "Use output/ for a directory or a new name to rename the root entry."
+  "help.tip": "Use output/ for a directory or a new name to rename the root entry.",
+  "help.formats": "x --formats lists formats and checks RAR support.",
+  "formats.ouch": "Create and extract with ouch · .zip .7z .tar",
+  "formats.tar": "Add to .tar for directories (e.g. .tar.gz) · .gz .bz2 .bz3 .xz .lzma .lz .lz4 .sz .zst .br",
+  "formats.rar": "RAR · extraction only (unrar detected)"
 }

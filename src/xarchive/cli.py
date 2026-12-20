@@ -114,6 +114,11 @@ def main():
         argv = sys.argv[1:]
         if select(argv):
             return 0
+        if argv in (["--formats"], ["--no-lang-prompt", "--formats"]):
+            print(t("formats.ouch"))
+            print(t("formats.tar"))
+            print(t("formats.rar") if shutil.which("unrar") else t("error.rar"))
+            return 0
         usage = f"{t('help.usage')}: x [--no-lang-prompt] {t('help.args')}\n     x lang [en|es|--reset]"
         parser = argparse.ArgumentParser(prog="x", add_help=False, allow_abbrev=False)
         parser.add_argument("--no-lang-prompt", action="store_true")
@@ -125,6 +130,7 @@ def main():
                 usage,
                 t("help.summary"),
                 t("help.tip"),
+                t("help.formats"),
                 sep="\n",
                 file=sys.stdout if args.help else sys.stderr,
             )

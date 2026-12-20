@@ -52,6 +52,7 @@ def select(argv):
             or "--no-lang-prompt" in argv
             or "-h" in argv
             or "--help" in argv
+            or "--formats" in argv
         )
         and sys.stdin.isatty()
         and sys.stderr.isatty()

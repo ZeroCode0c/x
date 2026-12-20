@@ -4,6 +4,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+- List archive formats and detect unrar with `x --formats`.
+
 ### Added
 
 - English and Spanish messages with a saved language preference.

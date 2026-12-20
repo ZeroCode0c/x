@@ -34,9 +34,30 @@ inputs.x.homeModules.default
 { programs.x.enable = true; }
 ```
 
-Para RAR activa también `programs.x.withUnrar = true;` con unrar permitido en Nixpkgs. Retira cualquier alias anterior de x. Tras nuevos commits en el clon, ejecuta `nix flake update x` en el repositorio del sistema y aplica tu configuración.
+Retira cualquier alias anterior de x. Tras nuevos commits en el clon, ejecuta `nix flake update x` en el repositorio del sistema y aplica tu configuración.
 
 También puedes instalar directamente `inputs.x.packages.${system}.default` en home.packages o environment.systemPackages.
+
+## Formatos compatibles
+
+Ejecuta `x --formats` para comprobar si x encuentra `unrar` en tu equipo. El paquete Nix predeterminado incluye [ouch](https://github.com/ouch-org/ouch). No instala unrar.
+
+| Formato | Crear desde una carpeta | Extraer |
+| --- | --- | --- |
+| ZIP, 7z, TAR | Sí | Sí |
+| TAR comprimido, por ejemplo `.tar.gz`, `.tar.xz`, `.tar.zst` | Sí | Sí |
+| Archivo individual comprimido, por ejemplo `.gz` | Usa `.tar.gz` para una carpeta | Sí |
+| RAR | No | Requiere unrar |
+
+Para comprimir carpetas, añade a `.tar` uno de estos sufijos según el método de compresión
+
+`.gz` (gzip), `.bz2` (bzip2), `.bz3` (bzip3), `.xz`, `.lzma`, `.lz` (lzip), `.lz4`, `.sz` (Snappy), `.zst` (Zstandard), `.br` (Brotli).
+
+**Extracción de RAR.** Al ejecutar `x copia.rar salida/`, x usa automáticamente unrar si está en tu PATH. Para incluirlo con x mediante Home Manager, permite el paquete no libre `unrar` en Nixpkgs y activa esta opción.
+
+```nix
+programs.x.withUnrar = true;
+```
 
 ## Uso
 

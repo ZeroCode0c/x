@@ -54,7 +54,7 @@ for code, name in (("en", "photos"), ("es", "fotos")):
                 "--disable-background-networking",
                 "--user-data-dir=" + temp + "/browser",
                 "--force-device-scale-factor=2",
-                "--window-size=850,330",
+                "--window-size=850,360",
                 "--screenshot=" + str(output),
                 html.as_uri(),
             ],
