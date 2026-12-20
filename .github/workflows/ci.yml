@@ -14,6 +14,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: bash install.sh
+      - run: "$HOME/.local/share/xarchive/venv/bin/python -m unittest discover -s tests"
       - run: PATH="$HOME/.local/bin:$PATH" bash tests/roundtrip.sh
   check:
     strategy:

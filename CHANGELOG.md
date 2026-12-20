@@ -6,6 +6,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Added
 
+- Offer to install missing unrar interactively before extracting RAR files.
+
 - Install on Linux without Nix using `bash install.sh`.
 - List archive formats and detect unrar with `x --formats`.
 - English and Spanish messages with a saved language preference.

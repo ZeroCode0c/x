@@ -1,5 +1,6 @@
 import argparse
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -60,10 +61,47 @@ def run_ouch(args, prefix):
             raise subprocess.CalledProcessError(proc.returncode, proc.args)
 
 
+def ensure_unrar():
+    if shutil.which("unrar"):
+        return
+    if not (sys.stdin.isatty() and sys.stderr.isatty()):
+        raise ValueError(t("error.rar"))
+
+    managers = [
+        ("apt-get", "install", "unrar"),
+        ("pacman", "-S", "unrar"),
+        ("dnf", "install", "unrar"),
+        ("zypper", "install", "unrar"),
+        ("apk", "add", "unrar"),
+    ]
+    command = next((list(args) for args in managers if shutil.which(args[0])), None)
+    if command:
+        if os.geteuid() != 0:
+            if not shutil.which("sudo"):
+                raise ValueError(t("error.rar"))
+            command.insert(0, "sudo")
+    elif shutil.which("nix"):
+        command = [
+            "env",
+            "NIXPKGS_ALLOW_UNFREE=1",
+            "nix",
+            "profile",
+            "install",
+            "--impure",
+            "nixpkgs#unrar",
+        ]
+    else:
+        raise ValueError(t("error.rar"))
+
+    confirm(t("confirm.unrar", command=shlex.join(command)))
+    subprocess.run(command, check=True)
+    if not shutil.which("unrar"):
+        raise ValueError(t("error.rar"))
+
+
 def extract(src, dest, prefix):
     if src.suffix.lower() == ".rar":
-        if not shutil.which("unrar"):
-            raise ValueError(t("error.rar"))
+        ensure_unrar()
         subprocess.run([*prefix, "mkdir", "-p", "--", dest], check=True)
         subprocess.run([*prefix, "unrar", "x", "--", src, str(dest) + "/"], check=True)
     else:

@@ -71,7 +71,11 @@ Para comprimir carpetas, añade a `.tar` uno de estos sufijos según el método 
 
 `.gz` (gzip), `.bz2` (bzip2), `.bz3` (bzip3), `.xz`, `.lzma`, `.lz` (lzip), `.lz4`, `.sz` (Snappy), `.zst` (Zstandard), `.br` (Brotli).
 
-**Extracción de RAR.** Al ejecutar `x copia.rar salida/`, x usa automáticamente unrar si está en tu PATH. Para incluirlo con x mediante Home Manager, permite el paquete no libre `unrar` en Nixpkgs y activa esta opción.
+**Extracción de RAR.** Al ejecutar `x copia.rar salida/`, x usa automáticamente unrar si está en tu PATH.
+
+Si falta unrar en una terminal interactiva, x muestra el comando y pide permiso para instalarlo con apt-get, pacman, dnf, zypper, apk o Nix. Pulsa Enter para cancelar. Si aceptas y unrar queda disponible, la extracción continúa. La instalación depende de los repositorios habilitados. Sin terminal o sin gestor compatible, x muestra instrucciones.
+
+Para incluirlo con x mediante Home Manager, permite el paquete no libre `unrar` en Nixpkgs y activa esta opción.
 
 ```nix
 programs.x.withUnrar = true;

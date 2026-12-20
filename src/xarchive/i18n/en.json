@@ -24,5 +24,6 @@
   "help.formats": "x --formats lists formats and checks RAR support.",
   "formats.ouch": "Create and extract with ouch · .zip .7z .tar",
   "formats.tar": "Add to .tar for directories (e.g. .tar.gz) · .gz .bz2 .bz3 .xz .lzma .lz .lz4 .sz .zst .br",
-  "formats.rar": "RAR · extraction only (unrar detected)"
+  "formats.rar": "RAR · extraction only (unrar detected)",
+  "confirm.unrar": "Missing unrar (nonfree license). Install it now and continue extraction?\n{command}"
 }

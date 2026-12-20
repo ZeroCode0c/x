@@ -71,7 +71,11 @@ For directories, append one of these suffixes to `.tar` to choose the compressio
 
 `.gz` (gzip), `.bz2` (bzip2), `.bz3` (bzip3), `.xz`, `.lzma`, `.lz` (lzip), `.lz4`, `.sz` (Snappy), `.zst` (Zstandard), `.br` (Brotli).
 
-**RAR extraction.** For `x backup.rar output/`, x automatically uses unrar if it is on your PATH. To bundle it with x through Home Manager, allow the nonfree package `unrar` in Nixpkgs and set
+**RAR extraction.** For `x backup.rar output/`, x automatically uses unrar if it is on your PATH.
+
+If unrar is missing in an interactive terminal, x displays the command and asks before installing with apt-get, pacman, dnf, zypper, apk or Nix. Press Enter to cancel. If you accept and unrar becomes available, extraction continues. Package availability depends on enabled repositories. Without a terminal or a supported manager, x prints instructions.
+
+To bundle it with x through Home Manager, allow the nonfree package `unrar` in Nixpkgs and set
 
 ```nix
 programs.x.withUnrar = true;
