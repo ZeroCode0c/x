@@ -99,8 +99,31 @@ def ensure_unrar():
         raise ValueError(t("error.rar"))
 
 
+def rar_backend():
+    if shutil.which("unrar"):
+        return "unrar"
+    # RAR appears in ouch --help even when compiled without the unrar feature.
+    if shutil.which("ouch"):
+        with TemporaryDirectory() as folder:
+            probe = Path(folder) / "empty.rar"
+            # Empty RAR 4 archive with main and end headers.
+            probe.write_bytes(
+                bytes.fromhex("526172211a0700cf907300000d0000000000000004b07b00000700")
+            )
+            result = subprocess.run(
+                ["ouch", "list", probe],
+                check=False,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            if result.returncode == 0:
+                return "ouch"
+    return None
+
+
 def extract(src, dest, prefix):
-    if src.suffix.lower() == ".rar":
+    if src.suffix.lower() in {".rar", ".cbr"} and rar_backend() != "ouch":
         ensure_unrar()
         subprocess.run([*prefix, "mkdir", "-p", "--", dest], check=True)
         subprocess.run([*prefix, "unrar", "x", "--", src, str(dest) + "/"], check=True)
@@ -155,7 +178,12 @@ def main():
         if argv in (["--formats"], ["--no-lang-prompt", "--formats"]):
             print(t("formats.ouch"))
             print(t("formats.tar"))
-            print(t("formats.rar") if shutil.which("unrar") else t("error.rar"))
+            print(t("formats.aliases"))
+            backend = rar_backend()
+            if backend == "ouch":
+                print(t("formats.builtin"))
+            else:
+                print(t("formats.rar") if backend else t("error.rar"))
             return 0
         usage = f"{t('help.usage')}: x [--no-lang-prompt] {t('help.args')}\n     x lang [en|es|--reset]"
         parser = argparse.ArgumentParser(prog="x", add_help=False, allow_abbrev=False)

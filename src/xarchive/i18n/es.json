@@ -8,7 +8,7 @@
   "progress.io": "{elapsed:.0f} s · {read} leídos · {written} escritos",
   "progress.compress": "Comprimiendo",
   "progress.extract": "Extrayendo",
-  "error.rar": "RAR · solo extracción. Instala unrar o activa programs.x.withUnrar.",
+  "error.rar": "RAR/CBR · solo extracción. Instala unrar o activa programs.x.withUnrar.",
   "error.source": "Origen inexistente o no válido: {src}",
   "error.extension": "Indica el nombre del archivo de salida con su extensión.",
   "error.same": "El origen y el destino coinciden.",
@@ -23,7 +23,9 @@
   "help.tip": "Usa salida/ para extraer en una carpeta o un nombre nuevo para renombrar la raíz.",
   "help.formats": "x --formats muestra los formatos y comprueba el soporte RAR.",
   "formats.ouch": "Crear y extraer con ouch · .zip .7z .tar",
-  "formats.tar": "Añade a .tar para carpetas (p. ej. .tar.gz) · .gz .bz2 .bz3 .xz .lzma .lz .lz4 .sz .zst .br",
-  "formats.rar": "RAR · solo extracción (unrar detectado)",
-  "confirm.unrar": "Falta unrar (licencia no libre). ¿Instalarlo ahora y continuar la extracción?\n{command}"
+  "formats.tar": "Añade a .tar para carpetas (p. ej. .tar.gz) · .gz .bz/.bz2 .bz3 .xz .lzma .lz .lz4 .sz .zst .br",
+  "formats.rar": "RAR/CBR · solo extracción (unrar detectado)",
+  "confirm.unrar": "Falta unrar (licencia no libre). ¿Instalarlo ahora y continuar la extracción?\n{command}",
+  "formats.aliases": "Alias · .tgz .tbz .tbz2 .tlz4 .txz .tlzma .tsz .tzst .tlz .cbt .cbz .epub .cb7",
+  "formats.builtin": "RAR/CBR · solo extracción (ouch)"
 }

@@ -25,7 +25,7 @@ export PATH="$HOME/.local/bin:$PATH"
 x --formats
 ```
 
-El instalador crea un entorno virtual en `~/.local/share/xarchive`, instala Rich y descarga ouch 0.8.3 con verificación SHA-256. No necesita sudo. Para RAR, instala `unrar` con el gestor de paquetes de tu distribución.
+El instalador crea un entorno virtual en `~/.local/share/xarchive`, instala Rich y descarga ouch 0.8.3 con verificación SHA-256. No necesita sudo.
 
 Si hace falta, añade la línea `export` al archivo de inicio de tu shell. Para actualizar, ejecuta `git pull --ff-only && bash install.sh` desde el clon. Para desinstalar, elimina el enlace `~/.local/bin/x` y la carpeta `~/.local/share/xarchive`.
 
@@ -58,22 +58,24 @@ También puedes instalar directamente `inputs.x.packages.${system}.default` en h
 
 ## Formatos compatibles
 
-Ejecuta `x --formats` para comprobar si x encuentra `unrar` en tu equipo. El paquete Nix predeterminado incluye [ouch](https://github.com/ouch-org/ouch). No instala unrar.
+Consulta el motor RAR disponible con `x --formats`. Estos son los [formatos de ouch](https://github.com/ouch-org/ouch#supported-formats).
 
 | Formato | Crear desde una carpeta | Extraer |
 | --- | --- | --- |
 | ZIP, 7z, TAR | Sí | Sí |
 | TAR comprimido, por ejemplo `.tar.gz`, `.tar.xz`, `.tar.zst` | Sí | Sí |
 | Archivo individual comprimido, por ejemplo `.gz` | Usa `.tar.gz` para una carpeta | Sí |
-| RAR | No | Requiere unrar |
+| RAR, CBR | No | ouch / unrar |
 
 Para comprimir carpetas, añade a `.tar` uno de estos sufijos según el método de compresión
 
-`.gz` (gzip), `.bz2` (bzip2), `.bz3` (bzip3), `.xz`, `.lzma`, `.lz` (lzip), `.lz4`, `.sz` (Snappy), `.zst` (Zstandard), `.br` (Brotli).
+`.gz` (gzip), `.bz` / `.bz2` (bzip2), `.bz3` (bzip3), `.xz`, `.lzma`, `.lz` (lzip), `.lz4`, `.sz` (Snappy), `.zst` (Zstandard), `.br` (Brotli).
 
-**Extracción de RAR.** Al ejecutar `x copia.rar salida/`, x usa automáticamente unrar si está en tu PATH.
+**Alias de extensiones.** TAR admite `.cbt` y los atajos `.tgz`, `.tbz`, `.tbz2`, `.tlz4`, `.txz`, `.tlzma`, `.tsz`, `.tzst` y `.tlz`. ZIP admite `.cbz` y `.epub`, y 7z admite `.cb7`. También puedes encadenar formatos, por ejemplo `x fotos/ fotos.tar.gz.xz`. El alias EPUB solo selecciona ZIP, sin validar la estructura del libro.
 
-Si falta unrar en una terminal interactiva, x muestra el comando y pide permiso para instalarlo con apt-get, pacman, dnf, zypper, apk o Nix. Pulsa Enter para cancelar. Si aceptas y unrar queda disponible, la extracción continúa. La instalación depende de los repositorios habilitados. Sin terminal o sin gestor compatible, x muestra instrucciones.
+**Extracción de RAR y CBR.** x usa unrar si está instalado. Si falta, comprueba si ouch puede leer RAR. El binario de install.sh incluye este soporte y algunas compilaciones de Nix lo desactivan.
+
+Si faltan ambas opciones en una terminal interactiva, x muestra el comando y pide permiso para instalarlo con apt-get, pacman, dnf, zypper, apk o Nix. Pulsa Enter para cancelar. Si aceptas y unrar queda disponible, la extracción continúa. La instalación depende de los repositorios habilitados. Sin terminal o sin gestor compatible, x muestra instrucciones.
 
 Para incluirlo con x mediante Home Manager, permite el paquete no libre `unrar` en Nixpkgs y activa esta opción.
 
@@ -91,7 +93,7 @@ x fotos.tar.gz copia
 
 Una barra final indica un directorio. Un nombre nuevo sin barra renombra el único elemento raíz. Al extraer en directorios existentes, ouch acepta sobrescrituras automáticamente.
 
-Rich muestra tiempo y contadores de E/S del proceso ouch en Linux. Pueden incluir relecturas o detenerse durante el procesamiento en memoria. Con sudo o stderr redirigido se conserva la salida de ouch. RAR utiliza el progreso de unrar.
+Rich muestra tiempo y contadores de E/S del proceso ouch en Linux. Pueden incluir relecturas o detenerse durante el procesamiento en memoria. Con sudo o stderr redirigido se conserva la salida de ouch. Cuando se usa unrar, muestra su propio progreso.
 
 ## Seguridad
 

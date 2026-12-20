@@ -52,3 +52,13 @@ class UnrarTests(unittest.TestCase):
         cli.ensure_unrar()
         self.run.assert_not_called()
         self.stdin.readline.assert_not_called()
+
+    def test_builtin_cbr(self):
+        self.tools.add("ouch")
+        self.run.return_value.returncode = 0
+        with patch.object(cli, "run_ouch") as extract:
+            cli.extract(Path("comic.cbr"), Path("out"), [])
+            extract.assert_called_once_with(
+                ["decompress", Path("comic.cbr"), "--dir", Path("out")], []
+            )
+        self.stdin.readline.assert_not_called()

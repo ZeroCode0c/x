@@ -5,7 +5,7 @@ cd "$work"
 mkdir "con espacios"
 echo contenido > "con espacios/dato"
 echo oculto > "con espacios/.oculto"
-for ext in zip 7z tar tar.{gz,bz2,bz3,xz,lzma,lz,lz4,sz,zst,br}; do
+for ext in zip 7z tar tgz tbz tbz2 tlz4 txz tlzma tsz tzst tlz cbt cbz epub cb7 tar.gz.xz tar.{gz,bz,bz2,bz3,xz,lzma,lz,lz4,sz,zst,br}; do
   x "con espacios" "archivo.$ext"
   x "archivo.$ext" "salida-$ext/"
   cmp "con espacios/dato" "salida-$ext/con espacios/dato"
@@ -34,7 +34,7 @@ X_LANG=en x --help | grep -F SOURCE
 x lang --reset
 test "$(LC_ALL=C x lang)" = en
 if ! command -v unrar >/dev/null; then
-  X_LANG=en x --formats | grep -F 'Install unrar'
+  X_LANG=en x --formats | grep -E 'Install unrar|extraction only \(ouch\)'
 fi
 mkdir bin
 printf '#!/bin/sh\nexit 1\n' > bin/unrar
